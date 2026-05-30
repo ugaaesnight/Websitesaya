@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>AI Assistant</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <canvas id="stars"></canvas>
+
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+
+    <div class="orb"></div>
+    <div class="blackhole"></div>
+
+<script>
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+/* CREATE STARS */
+
+for(let i = 0; i < 120; i++){
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    radius: Math.random() * 2,
+    speed: Math.random() * 0.5 + 0.2
+  });
+}
+
+/* DRAW */
+
+function drawStars(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "white";
+
+  for(let i = 0; i < stars.length; i++){
+
+    let s = stars[i];
+
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* MOVE DOWN */
+
+    s.y += s.speed;
+
+    /* RESET */
+
+    if(s.y > canvas.height){
+      s.y = 0;
+      s.x = Math.random() * canvas.width;
+    }
+  }
+
+  requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+/* RESIZE */
+
+window.addEventListener("resize", ()=>{
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+});
+
+</script>
+
+  <!-- AI BUTTON -->
+
+  <div class="ai-btn"
+  onclick="toggleChat()">
+    🤖
+  </div>
+
+  <!-- CHATBOX -->
+
+  <div class="chatbox" id="chatbox">
+
+    <div class="chat-header">
+      AI Assistant
+    </div>
+
+    <div class="chat-body"
+    id="chat-body">
+
+      <div class="bot-message">
+        Halo 👋 Ada yang bisa saya bantu?
+      </div>
+
+    </div>
+
+    <div class="chat-input">
+
+      <input
+        type="text"
+        id="user-input"
+        placeholder="Tulis pesan..."
+      >
+
+      <button onclick="sendMessage()">
+        Kirim
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- SCRIPT -->
+
+  <script>
+
+  const chatbox =
+  document.getElementById("chatbox");
+
+  /* ========================= */
+  /* OPEN CLOSE CHAT */
+  /* ========================= */
+
+  function toggleChat(){
+
+    if(chatbox.style.display === "flex"){
+
+      chatbox.style.display = "none";
+
+    }else{
+
+      chatbox.style.display = "flex";
+    }
+  }
+
+  /* ========================= */
+  /* SEND MESSAGE */
+  /* ========================= */
+
+  function sendMessage(){
+
+    const input =
+    document.getElementById("user-input");
+
+    const chatBody =
+    document.getElementById("chat-body");
+
+    const message =
+    input.value.trim();
+
+    if(message === "") return;
+
+    /* USER MESSAGE */
+
+    const userDiv =
+    document.createElement("div");
+
+    userDiv.className =
+    "user-message";
+
+    userDiv.innerText =
+    message;
+
+    chatBody.appendChild(userDiv);
+
+    input.value = "";
+
+    /* SCROLL */
+
+    chatBody.scrollTop =
+    chatBody.scrollHeight;
+
+    /* TYPING */
+
+    const typing =
+    document.createElement("div");
+
+    typing.className = "thinking";
+    typing.innerHTML = "AI is thinking<span class='dots'></span>";
+
+    chatBody.appendChild(typing);
+
+    chatBody.scrollTop =
+    chatBody.scrollHeight;
+
+    /* BOT REPLY */
+
+    setTimeout(()=>{
+
+      typing.remove();
+
+      const botDiv =
+      document.createElement("div");
+
+      botDiv.className =
+      "bot-message";
+
+      botDiv.innerText =
+      getBotReply(message);
+
+      chatBody.appendChild(botDiv);
+
+      chatBody.scrollTop =
+      chatBody.scrollHeight;
+
+    },2000);
+  }
+
+  /* ========================= */
+  /* AI RESPONSE */
+  /* ========================= */
+
+  function getBotReply(msg){
+
+    msg = msg.toLowerCase();
+
+    if(
+      msg.includes("halo") ||
+      msg.includes("hai") ||
+      msg.includes("hello")
+    ){
+
+      return "Halo 👋 Senang bertemu denganmu. Selamat datang di website portfolio ini ✨";
+    }
+
+    if(
+      msg.includes("project") ||
+      msg.includes("projek")
+    ){
+
+      return "Di halaman Projects terdapat berbagai project menarik dengan desain modern 🚀";
+    }
+
+    if(
+      msg.includes("skill")
+    ){
+
+      return "Halaman Skills menampilkan kemampuan web development, UI design, dan AI ⚡";
+    }
+
+    if(
+      msg.includes("waifu") ||
+      msg.includes("anime")
+    ){
+
+      return "Waifu Gallery berisi berbagai gambar anime aesthetic 😭✨";
+    }
+
+    if(
+      msg.includes("music") ||
+      msg.includes("musik")
+    ){
+
+      return "Website ini memiliki fitur background music, namun saat ini hanya bisa digunakan pada laman Waifu🎵";
+    }
+
+    if(
+      msg.includes("makasih") ||
+      msg.includes("terima kasih")
+    ){
+
+      return "Sama-sama 😄 Senang bisa membantu.";
+    }
+
+    if(
+      msg.includes("bye")
+    ){
+
+      return "Sampai jumpa lagi 👋";
+    }
+
+    return "Pertanyaanmu menarik 👀 Saat ini saya masih AI sederhana, tetapi saya siap membantu menjelaskan fitur website ini ✨";
+  }
+
+  /* ========================= */
+  /* ENTER KEY */
+  /* ========================= */
+
+  document
+  .getElementById("user-input")
+
+  .addEventListener("keypress",
+  function(e){
+
+    if(e.key === "Enter"){
+
+      sendMessage();
+    }
+
+  });
+
+  </script>
+
+</body>
+</html>

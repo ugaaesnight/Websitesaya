@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gallery</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- MUSIC -->
+
+<audio id="bg-music" loop>
+  <source src="bergema.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">
+  🎵
+</button>
+
+<script>
+
+const music =
+document.getElementById("bg-music");
+
+let isPlaying = false;
+
+function toggleMusic(){
+
+  if(isPlaying){
+
+    music.pause();
+
+    isPlaying = false;
+
+  }else{
+
+    music.play();
+
+    isPlaying = true;
+  }
+}
+
+</script>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+    <div class="logo">MyProfile</div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+  </header>
+
+  <!-- GALLERY PAGE -->
+  <section class="gallery-page">
+
+    <h1>Waifu</h1>
+
+    <p>
+      Gallery Waifu
+    </p>
+
+    <!-- GALLERY -->
+    <div class="gallery">
+
+      <div class="gallery-card">
+        <img src="charlotte.jpeg">
+      </div>
+
+      <div class="gallery-card">
+        <img src="alya.jpeg">
+      </div>
+
+      <div class="gallery-card">
+        <img src="celia.jpeg">
+      </div>
+
+      <div class="gallery-card">
+        <img src="elaina.jpeg">
+      </div>
+
+      <div class="gallery-card">
+        <img src="elfaria.jpeg">
+      </div>
+
+      <div class="gallery-card">
+        <img src="maha.jpeg">
+      </div>
+
+      <div class="gallery-card">
+        <img src="rishe.jpeg">
+      </div>
+
+      <div class="gallery-card">
+        <img src="waguri.jpeg">
+      </div>
+
+      <div class="gallery-card">
+        <img src="tessia.jpeg">
+      </div>
+
+      <div class="gallery-card">
+        <img src="komi.jpeg">
+      </div>
+
+      <div class="gallery-card">
+        <img src="kaguya.jpeg">
+      </div>
+
+      <div class="gallery-card">
+        <img src="mahiru.jpeg">
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
